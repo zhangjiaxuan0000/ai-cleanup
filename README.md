@@ -1,11 +1,13 @@
-# AI Cleanup（dsh-ai-cleanup）
+# AI Cleanup（ai-cleanup）
 
 [中文](README.md) | [English](README.en.md)
 
+**不只是 DeepSeek Harness 的插件**——任何能运行命令或接 MCP 的 AI 编程 Agent 都能用：Claude Code、Codex、Cursor、Gemini CLI、Copilot CLI、DeepSeek Harness 等。
+
 把 AI 编程任务留下的“过程垃圾”清干净，结果文件保留；文件类清理先进隔离区，可撤销。
 
-- **DeepSeek Harness 插件**：侧边栏「AI 清理」设置页 + 会话行清理图标 + 确认弹窗（逐项勾选）
-- **跨 Agent**：独立的 CLI、MCP 服务器、通用 pre/post/stop hook，可用于 Claude Code、Codex、Cursor、Gemini CLI 等
+- **跨 Agent（通用）**：独立的 CLI、MCP 服务器、通用 pre/post/stop hook
+- **DeepSeek Harness 插件（可选，原生界面）**：侧边栏「AI 清理」设置页 + 会话行清理图标 + 确认弹窗（逐项勾选）
 
 ## 它能清什么
 
@@ -31,7 +33,7 @@
 
 ### 作为 DeepSeek Harness 插件
 
-1. 克隆本仓库到任意目录：`git clone https://github.com/zhangjiaxuan0000/dsh-ai-cleanup.git`
+1. 克隆本仓库到任意目录：`git clone https://github.com/zhangjiaxuan0000/ai-cleanup.git`
 2. 在 DSH 的「插件 → 添加插件」里选择这个本地目录（或 `dsh plugin --profile <profile> add <本地目录>`）
 
 #### 快速上手（DSH）

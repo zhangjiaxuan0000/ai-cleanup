@@ -1,11 +1,13 @@
-# AI Cleanup (dsh-ai-cleanup)
+# AI Cleanup (ai-cleanup)
 
 [中文](README.md) | English
 
+**Not a DeepSeek Harness–only plugin** — it works with any AI coding agent that can run commands or connect to an MCP server: Claude Code, Codex, Cursor, Gemini CLI, Copilot CLI, DeepSeek Harness and more.
+
 Clean up what AI coding tasks leave behind while keeping the result files. File cleanups go to a quarantine folder first and can be undone.
 
-- **DeepSeek Harness plugin**: sidebar **AI Cleanup** settings page, a cleanup icon on session rows, and a confirmation modal with per-item checkboxes.
-- **Cross-agent**: standalone CLI, MCP stdio server, and generic pre/post/stop hooks for Claude Code, Codex, Cursor, Gemini CLI and similar tools.
+- **Cross-agent (generic)**: standalone CLI, MCP stdio server, and generic pre/post/stop hooks.
+- **DeepSeek Harness plugin (optional native UI)**: sidebar **AI Cleanup** settings page, a cleanup icon on session rows, and a confirmation modal with per-item checkboxes.
 
 ## What it cleans
 
@@ -31,7 +33,7 @@ Clean up what AI coding tasks leave behind while keeping the result files. File 
 
 ### As a DeepSeek Harness plugin
 
-1. Clone this repo, e.g. `git clone https://github.com/zhangjiaxuan0000/dsh-ai-cleanup.git`
+1. Clone this repo, e.g. `git clone https://github.com/zhangjiaxuan0000/ai-cleanup.git`
 2. In DSH: **Plugins → Add plugin** → choose this local directory (or `dsh plugin --profile <profile> add <local dir>`)
 3. Use the sidebar **AI Cleanup** entry.
 

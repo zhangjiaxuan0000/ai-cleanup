@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-  id: 'dsh-ai-cleanup',
+  id: 'ai-cleanup',
   factory(require) {
     const React = require('react')
     const ReactDOM = require('react-dom')
@@ -1163,7 +1163,7 @@ window.__ModuleLoader__.load({
         const t = ctx.locale.bind(NS)
         ctx.effect(() => {
           const style = document.createElement('style')
-          style.dataset.plugin = 'dsh-ai-cleanup'
+          style.dataset.plugin = 'ai-cleanup'
           style.textContent = CSS
           document.head.appendChild(style)
           return () => {

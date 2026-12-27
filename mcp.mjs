@@ -85,7 +85,7 @@ rl.on('line', async (line) => {
   try {
     if (msg.method === 'initialize') {
       const ver = (msg.params && msg.params.protocolVersion) || '2024-11-05'
-      return reply({ protocolVersion: ver, capabilities: { tools: {} }, serverInfo: { name: 'dsh-ai-cleanup', version: '0.2.0' } })
+      return reply({ protocolVersion: ver, capabilities: { tools: {} }, serverInfo: { name: 'ai-cleanup', version: '0.2.0' } })
     }
     if (msg.method === 'ping') return reply({})
     if (msg.method === 'tools/list') return reply({ tools: TOOLS })

@@ -1,5 +1,5 @@
 /**
- * dsh-ai-cleanup — Host half / core engine (v0.2).
+ * ai-cleanup — Host half / core engine (v0.2).
  *
  * Retrospective session-log scanning (works for old sessions) plus per-turn
  * transaction recording (manifest diff, environment snapshot diff, pre-images

@@ -1,5 +1,5 @@
 {
-  "name": "dsh-ai-cleanup",
+  "name": "ai-cleanup",
   "version": "0.2.0",
   "private": true,
   "description": "Clean up what a task left behind: dependencies, caches, downloads, temp files and stray processes.",
@@ -19,11 +19,11 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/zhangjiaxuan0000/dsh-ai-cleanup.git"
+    "url": "https://github.com/zhangjiaxuan0000/ai-cleanup.git"
   },
-  "homepage": "https://github.com/zhangjiaxuan0000/dsh-ai-cleanup#readme",
+  "homepage": "https://github.com/zhangjiaxuan0000/ai-cleanup#readme",
   "bugs": {
-    "url": "https://github.com/zhangjiaxuan0000/dsh-ai-cleanup/issues"
+    "url": "https://github.com/zhangjiaxuan0000/ai-cleanup/issues"
   },
   "engines": {
     "node": ">=18"
