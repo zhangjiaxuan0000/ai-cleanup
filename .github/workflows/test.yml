@@ -1,0 +1,27 @@
+name: test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  selftest:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Syntax check
+        shell: pwsh
+        run: |
+          node --check index.js
+          node --check client.js
+          node --check cli.mjs
+          node --check mcp.mjs
+          node --check hooks/agent-hook.mjs
+      - name: Self tests
+        shell: pwsh
+        run: |
+          node tests/selftest.mjs
+          node tests/events-selftest.mjs

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "AI 清理",
+    "description": "按任务清理 AI 留下的依赖、缓存、下载文件和残留进程，成果文件保留。",
+    "detail": "docs/DETAIL.md"
+  }
+}

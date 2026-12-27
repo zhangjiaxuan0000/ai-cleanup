@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "AI cleanup",
+    "description": "Clean up the dependencies, caches, downloads and stray processes a task left behind, while keeping the result files.",
+    "detail": "docs/DETAIL.md"
+  }
+}

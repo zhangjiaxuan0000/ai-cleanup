@@ -1,0 +1,71 @@
+{
+  "name": "dsh-ai-cleanup",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Clean up what a task left behind: dependencies, caches, downloads, temp files and stray processes.",
+  "license": "MIT",
+  "author": "zhang-jiaxuan-is-invincible",
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "dsh-plugin",
+    "ai-cleanup",
+    "claude-code",
+    "codex",
+    "cursor",
+    "mcp",
+    "cleanup",
+    "quarantine"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zhangjiaxuan0000/dsh-ai-cleanup.git"
+  },
+  "homepage": "https://github.com/zhangjiaxuan0000/dsh-ai-cleanup#readme",
+  "bugs": {
+    "url": "https://github.com/zhangjiaxuan0000/dsh-ai-cleanup/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "type": "module",
+  "icon": "./icon.svg",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cli.mjs",
+    "mcp.mjs",
+    "hooks",
+    "tests",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg"
+  ],
+  "scripts": {
+    "test": "node tests/selftest.mjs && node tests/events-selftest.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-workspace",
+        "@deepseek-ai/dsh-client-ui-context-menu"
+      ]
+    }
+  }
+}

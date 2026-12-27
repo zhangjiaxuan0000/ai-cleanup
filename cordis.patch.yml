@@ -1,0 +1,4 @@
+- insert:
+    - id: ai-cleanup
+      name: dsh-ai-cleanup
+      config: {}
