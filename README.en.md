@@ -31,9 +31,18 @@ Clean up what AI coding tasks leave behind while keeping the result files. File 
 
 ### As a DeepSeek Harness plugin
 
-1. Clone this repo, e.g. `git clone https://github.com/<you>/dsh-ai-cleanup.git`
+1. Clone this repo, e.g. `git clone https://github.com/zhangjiaxuan0000/dsh-ai-cleanup.git`
 2. In DSH: **Plugins → Add plugin** → choose this local directory (or `dsh plugin --profile <profile> add <local dir>`)
-3. Use the sidebar **AI Cleanup** entry. Hover a session row in the workspace list and click the cleanup icon.
+3. Use the sidebar **AI Cleanup** entry.
+
+#### Quick start (DSH)
+
+1. Open **AI Cleanup** in the sidebar. Nine switches are on by default: dependencies/build output, downloaded software & installers, downloads, tool caches, temp files, stray processes, restore modified files, uninstall new programs, roll back system items. Under **More settings** set "always keep" paths and the quarantine retention days.
+2. Go back to the conversation/workspace list, hover a session row and click the **trash-can icon** at the end of the row (tooltip "Clean this task's leftovers").
+3. The modal scans read-only and lists what can be cleaned, grouped. Every group has a select-all checkbox and every item has its own checkbox; the footer shows the selected count and estimated space. Uncheck anything you want to keep.
+4. Click **Clean now**: files are moved to a quarantine folder first; programs/system items are uninstalled/rolled back. The result shows freed space and failures.
+5. The result view has **Undo this cleanup**; each entry in the settings' cleanup history also has an Undo button (quarantine keeps files 7 days by default).
+6. A running session cannot be cleaned — the confirm button is disabled with a hint.
 
 ### With other agents
 
@@ -49,6 +58,16 @@ node hooks/agent-hook.mjs --agent claude --pre|--post|--stop # generic hook
 ```
 
 Sessions recorded by hooks show up as `ext:<agent>:<session id>` and can be cleaned with the CLI or MCP tools.
+Wire `--pre` / `--post` / `--stop` into the agent's hook config (examples in CROSS-AGENT.md), then `node cli.mjs sessions`, preview and clean.
+
+## FAQ
+
+- **What is the "refreshing token" thing?** It belongs to the GitHub CLI (`gh`), not this plugin: `gh auth login` gives an OAuth token with an expiry and a refresh token that `gh` uses to renew it automatically, so you don't re-login when pushing. Revoke it anytime under GitHub Settings → Applications → GitHub CLI, or run `gh auth logout`.
+- **Do I need a GitHub account or gh to use the plugin?** No.
+- **Will my result files be deleted?** They are not on the list: only process artifacts are listed (dependencies, caches, temp files, downloaded software, matching processes). Documents, images and videos are not included; "always keep" paths exclude more.
+- **Why is the confirm button greyed out?** The task is still running, or nothing is selected.
+- **I cleaned something by mistake?** Use Undo in the result view or cleanup history (files only; program uninstalls, system rollbacks and killed processes are not undoable).
+- **Can it clean leftovers from other agents?** Old DSH sessions use the heuristic time-window scan; external agents need hook-recorded sessions (`ext:*`).
 
 ## How it decides
 
